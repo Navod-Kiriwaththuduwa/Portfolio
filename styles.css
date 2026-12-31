@@ -243,6 +243,7 @@ figcaption span {color:var(--accent)}
 .awards-layout .history {border-top:0}
 .awards-layout .org-picker {border-top:1px solid var(--line)}
 .awards-layout .enlarge {aspect-ratio:2048 / 1365}
+.awards-layout .circle {inset:14px 14px auto auto;background:#091622a6}
 .awards-layout [data-photo="jeewana-yathra"] img {object-fit:contain}
 .awards-layout [data-photo="trophy"] img {object-position:50% 22%}
 .awards-layout [data-photo="convocation"] img {object-position:50% 28%}
@@ -268,9 +269,15 @@ figcaption span {color:var(--accent)}
   .js .awards-layout .milestones ul {display:grid;flex:auto;width:100%}
   .js .awards-layout .milestones li {align-content:center}
 }
-@media screen and (max-width:1020px) {
+@media screen and (max-width:1199px) {
   .awards-layout .milestones li {grid-template-columns:40px 1fr;gap:10px;font-size:14px;line-height:1.5}
   .awards-layout .award-note {font-size:15px}
+}
+@media screen and (min-width:761px) and (max-width:1199px) {
+  .awards-layout .milestones li {padding-block:7px}
+  .awards-layout .milestones h3 {padding-bottom:10px}
+  .awards-layout .milestones .text-link {margin-top:10px}
+  .awards-layout .award-note {line-height:1.5;margin-bottom:12px}
 }
 @media screen and (max-width:760px) {
   .awards-layout .history {margin-top:24px}
