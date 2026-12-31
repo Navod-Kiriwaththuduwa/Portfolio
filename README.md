@@ -1,6 +1,6 @@
 # Navod Kiriwaththuduwa
 
-[View the portfolio](https://navod-kiriwaththuduwa.github.io/portfolio/)
+[View the portfolio](https://navod-kiriwaththuduwa.github.io/Portfolio/)
 
 A static portfolio covering production engineering, community leadership, projects, awards and research. The site runs directly from the root of the main branch on GitHub Pages. It requires no build, external JavaScript or third-party font requests.
 

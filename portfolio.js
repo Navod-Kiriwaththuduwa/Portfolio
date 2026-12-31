@@ -203,14 +203,25 @@ all('[data-feature-slot]').forEach(slot => {
   entries.forEach(({row,summary}) => summary.addEventListener('click', () => {
     requestAnimationFrame(() => {
       if (!row.open) return;
+      syncPhotos();
       const top = summary.getBoundingClientRect().top;
-      if (top < mast.offsetHeight || (compact.matches && top > innerHeight * .46)) {
-        summary.scrollIntoView({block:'start'});
+      if (compact.matches) {
+        if (top < mast.offsetHeight || top > innerHeight * .46) summary.scrollIntoView({block:'start'});
+        return;
+      }
+      // Collapsing a longer timeline can move the next photograph behind the header.
+      const photo = slot.getBoundingClientRect();
+      const above = Math.min(top, photo.top) - mast.offsetHeight - 14;
+      if (above < 0) {
+        window.scrollBy({top:above});
+      } else if (photo.top > innerHeight * .6 || top > innerHeight * .78) {
+        const below = Math.max(photo.bottom, top + 180) - innerHeight + 24;
+        if (below > 0) window.scrollBy({top:Math.min(above, below)});
       }
     });
   }));
   rows.forEach(row => row.addEventListener('toggle', () => {
-    if (!row.name) return; // Print view temporarily opens all entries.
+    if (!row.hasAttribute('name')) return; // Print view temporarily opens all entries.
     if (row.open) rows.forEach(other => { if (other !== row) other.open = false; });
     syncPhotos();
   }));
@@ -273,7 +284,7 @@ if (typeof viewer.showModal === 'function') {
 const openForPrint = [];
 window.addEventListener('beforeprint', () => {
   all('details').forEach(part => {
-    openForPrint.push([part, part.open, part.name]);
+    openForPrint.push([part, part.open, part.getAttribute('name')]);
     part.removeAttribute('name');
     part.open = true;
   });
@@ -281,6 +292,6 @@ window.addEventListener('beforeprint', () => {
 window.addEventListener('afterprint', () => {
   openForPrint.splice(0).forEach(([part, opened, group]) => {
     part.open = opened;
-    if (group) part.name = group;
+    if (group) part.setAttribute('name', group);
   });
 });
