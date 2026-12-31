@@ -20,8 +20,8 @@
     document.documentElement.classList.add("js");
     try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="portfolio.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="portfolio.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -262,7 +262,7 @@
 
     <section id="leadership" class="dark block" aria-labelledby="service-title">
       <div class="wrap split service">
-        <div class="service-photo" data-feature-slot>
+        <div class="service-photo" data-feature-slot aria-live="polite" aria-atomic="true">
           <figure>
             <a class="enlarge" href="assets/photos/forum.webp" data-photo="forum">
               <img src="assets/photos/forum.webp" loading="lazy" width="2048" height="1366" alt="Navod and Lions International President Fabrício Oliveira exchanging a banner in Hyderabad">
@@ -277,8 +277,8 @@
           <p class="lead">As Multiple District President in 2024–25, I represented over 10,000 Leos across Sri Lanka and the Maldives. I worked with six districts on service projects, awards and training for young leaders.</p>
           <a class="text-link" href="documents/leo-md-306.pdf" target="_blank" rel="noopener">Read the annual report <svg class="icon i-out" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a>
           <div class="history">
-            <details class="milestones" name="leadership-groups">
-            <summary><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/Leo.png"></span><strong>Lions Clubs International · Leo Club Program</strong><span class="toggle"></span></summary>
+          <article class="milestones" id="leadership-leo" data-label="Leo">
+            <h3><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/Leo.png"></span><strong>Lions Clubs International · Leo Club Program</strong></h3>
             <figure class="moment">
               <a class="enlarge" href="assets/photos/district.webp" data-photo="district">
                 <img loading="lazy" src="assets/photos/district.webp" alt="Navod speaking at the Leo District 306 A2 Council lectern">
@@ -295,9 +295,9 @@
                 <li><span>2017</span><div>Youth Director, Leo District 306 A2</div></li>
                 <li><span>2016</span><div><a href="https://www.lionsclubs.org/en" target="_blank" rel="noopener">Volunteer, Lions ISSAME Forum <svg class="icon i-out" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a></div></li>
             </ul>
-          </details>
-          <details class="milestones" name="leadership-groups">
-            <summary><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/SLTC.png"></span><strong>Sri Lanka Technological Campus</strong><span class="toggle"></span></summary>
+          </article>
+          <article class="milestones" id="leadership-sltc" data-label="SLTC">
+            <h3><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/SLTC.png"></span><strong>Sri Lanka Technological Campus</strong></h3>
             <figure class="moment">
               <a class="enlarge" href="assets/photos/convocation.webp" data-photo="convocation">
                 <img loading="lazy" src="assets/photos/convocation.webp" alt="Navod in academic dress speaking from the lectern at convocation">
@@ -312,9 +312,9 @@
                 <li><span>2017</span><div>Logistics team member, INSYS 2017 (International Symposium on Industrial Systems)</div></li>
                 <li><span>2016</span><div>Charter President, Leo Club of Sri Lanka Technological Campus and Vice President, Student Interactive Society</div></li>
             </ul>
-          </details>
-          <details class="milestones" name="leadership-groups">
-            <summary><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/Kegalu-Vidyalaya.png"></span><strong>Kegalu Vidyalaya</strong><span class="toggle"></span></summary>
+          </article>
+          <article class="milestones" id="leadership-kegalu" data-label="Kegalu">
+            <h3><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/Kegalu-Vidyalaya.png"></span><strong>Kegalu Vidyalaya</strong></h3>
             <figure class="moment">
               <a class="enlarge" href="assets/photos/banner1.jpg" data-photo="banner1">
                 <svg class="archive-detail" role="img" aria-label="Navod speaking in his Kegalu Vidyalaya blazer" viewBox="333 24 650 728" preserveAspectRatio="xMidYMin slice"><image href="assets/photos/banner1.jpg" width="5872" height="786"></image></svg>
@@ -327,9 +327,9 @@
                 <li><span>2013</span><div><a href="https://thecommonwealth.org/chogm" target="_blank" rel="noopener">Volunteer, Commonwealth Heads of Government Meeting (CHOGM) <svg class="icon i-out" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a> and President of the Drama &amp; Theatre Society</div></li>
                 <li><span>2012</span><div>Chairman of Ranga Bihi Dora (the first drama and theatre show) and Secretary, Non-Alcoholic Society</div></li>
             </ul>
-          </details>
-          <details class="milestones" name="leadership-groups">
-            <summary><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/IEEE.png"></span><strong>IEEE &amp; other memberships</strong><span class="toggle"></span></summary>
+          </article>
+          <article class="milestones" id="leadership-ieee" data-label="IEEE">
+            <h3><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/IEEE.png"></span><strong>IEEE &amp; other memberships</strong></h3>
             <figure class="moment">
               <a class="enlarge" href="assets/photos/banner2.jpg" data-photo="banner2">
                 <svg class="archive-detail" role="img" aria-label="A close-up of a circuit board from the engineering photo archive" viewBox="2200 26 1480 734" preserveAspectRatio="xMidYMin slice"><image href="assets/photos/banner2.jpg" width="5872" height="786"></image></svg>
@@ -345,7 +345,7 @@
                 <li><span>2008</span><div><a href="https://www.redcross.lk/" target="_blank" rel="noopener">Member, Red Cross Sri Lanka <svg class="icon i-out" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a></div></li>
                 <li><span>2007</span><div>Member, Colombo Academy of Language Skills &amp; Dramatic Art</div></li>
             </ul>
-          </details>
+          </article>
           </div>
         </div>
       </div>
@@ -396,10 +396,11 @@
           <h2 id="awards-title">Awards <i>&amp; honours</i></h2>
           <p class="lead">In 2023, our GPV team won gold for reducing transformer scrap. In 2026, I guided two more teams to gold at the same national convention.</p>
           <a class="text-link" href="documents/leo-of-the-year.pdf" target="_blank" rel="noopener">Leo of the Year report <svg class="icon i-out" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a>
-          <div class="award-photo" data-feature-slot hidden></div>
+          <div class="award-photo" data-feature-slot aria-live="polite" aria-atomic="true" hidden></div>
         </div>
-        <div class="history"><details class="milestones" name="award-groups" open>
-            <summary><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/GPV.png"></span><strong>GPV Lanka (Private) Ltd</strong><span class="toggle"></span></summary>
+        <div class="history">
+          <article class="milestones" id="award-gpv" data-label="GPV" data-default>
+            <h3><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/GPV.png"></span><strong>GPV Lanka (Private) Ltd</strong></h3>
             <figure class="moment">
               <a class="enlarge" href="assets/photos/trophy.webp" data-photo="trophy">
                 <img loading="lazy" src="assets/photos/trophy.webp" alt="Navod holding the National Convention on Quality and Productivity trophy beside a row of flags">
@@ -411,9 +412,9 @@
                 <li><span>2026</span><div>Two Gold Awards for teams I guided at the National Convention on Quality and Productivity</div></li>
                 <li><span>2023</span><div>Gold Award, National Convention on Quality and Productivity, for reducing transformer scrap at visual inspection</div></li>
             </ul>
-          </details>
-          <details class="milestones" name="award-groups">
-            <summary><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/Leo.png"></span><strong>Lions Clubs International · Leo Club Program</strong><span class="toggle"></span></summary>
+          </article>
+          <article class="milestones" id="award-leo" data-label="Leo">
+            <h3><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/Leo.png"></span><strong>Lions Clubs International · Leo Club Program</strong></h3>
             <figure class="moment">
               <a class="enlarge" href="assets/photos/leo-recognition.jpg" data-photo="leo-recognition">
                 <img loading="lazy" src="assets/photos/leo-recognition.jpg" alt="Navod receiving recognition on stage beside the Leo District Council banner">
@@ -428,9 +429,9 @@
                 <li><span>2017</span><div>First runner-up for Best New Leo, Leo Multiple Awards, Sri Lanka</div></li>
                 <li><span>2017</span><div>Most Outstanding New Club President, Leo District 306 A2</div></li>
             </ul>
-          </details>
-          <details class="milestones" name="award-groups">
-            <summary><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/SLTC.png"></span><strong>Sri Lanka Technological Campus</strong><span class="toggle"></span></summary>
+          </article>
+          <article class="milestones" id="award-sltc" data-label="SLTC">
+            <h3><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/SLTC.png"></span><strong>Sri Lanka Technological Campus</strong></h3>
             <figure class="moment">
               <a class="enlarge" href="assets/photos/convocation.webp" data-photo="convocation">
                 <img loading="lazy" src="assets/photos/convocation.webp" alt="Navod in academic dress speaking from the lectern at convocation">
@@ -445,9 +446,9 @@
                 <li><span>2017</span><div>Winner, EL Mistico Debate Competition</div></li>
                 <li><span>2016</span><div>Presidential Scholarship, Kegalle District</div></li>
             </ul>
-          </details>
-          <details class="milestones" name="award-groups">
-            <summary><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/Kegalu-Vidyalaya.png"></span><strong>Kegalu Vidyalaya</strong><span class="toggle"></span></summary>
+          </article>
+          <article class="milestones" id="award-kegalu" data-label="Kegalu">
+            <h3><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/Kegalu-Vidyalaya.png"></span><strong>Kegalu Vidyalaya</strong></h3>
             <figure class="moment">
               <a class="enlarge" href="assets/photos/banner1.jpg" data-photo="banner1">
                 <svg class="archive-detail" role="img" aria-label="Navod speaking in his Kegalu Vidyalaya blazer" viewBox="333 24 650 728" preserveAspectRatio="xMidYMin slice"><image href="assets/photos/banner1.jpg" width="5872" height="786"></image></svg>
@@ -460,7 +461,8 @@
                 <li><span>2012</span><div>Winner, National Science Foundation Drama Competition</div></li>
                 <li><span>2010</span><div>Winner, Inter-School Weight Lifting</div></li>
             </ul>
-          </details></div>
+          </article>
+        </div>
       </div>
     </section>
 

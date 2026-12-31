@@ -110,32 +110,27 @@ onSwipe($('.hero'), movePortrait);
 // The profile's four lists also work as deep links and are all present without JavaScript.
 const parts = all('.profile-part');
 const topics = all('.profile-links a');
-function choosePart(id, scroll) {
+function choosePart(id) {
   const active = parts.find(part => part.id === id) || parts[0];
   parts.forEach(part => {
     part.hidden = part !== active;
-    part.classList.toggle('is-active', part === active);
   });
   topics.forEach(link => {
     if (link.hash === '#' + active.id) link.setAttribute('aria-current','true');
     else link.removeAttribute('aria-current');
   });
-  if (scroll) {
-    if (compact.matches) $('.profile-links').scrollIntoView({block:'start'});
-    else $('#experience').scrollIntoView({block:'start'});
-  }
   queueHighlight();
 }
 function matchHash(initial) {
   const id = location.hash.slice(1);
-  if (parts.some(part => part.id === id)) choosePart(id, true);
-  else if (initial || id === 'experience') choosePart('career', false);
+  if (parts.some(part => part.id === id)) choosePart(id);
+  else if (initial || id === 'experience') choosePart('career');
 }
 topics.forEach(link => link.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
   event.preventDefault();
   if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-  choosePart(link.hash.slice(1), compact.matches || $('#experience').getBoundingClientRect().top < -20);
+  choosePart(link.hash.slice(1));
 }));
 window.addEventListener('hashchange', () => matchHash(false));
 matchHash(true);
@@ -162,71 +157,76 @@ filters.forEach(btn => btn.addEventListener('click', () => {
   expanded = false;
   displayPhotos(true);
 }));
-more.addEventListener('click', () => {
+more.addEventListener('click', event => {
+  const previousTop = more.getBoundingClientRect().top;
   expanded = !expanded;
   displayPhotos(true);
-  if (expanded) {
+  if (!expanded) {
+    // Keep the button under the pointer when the photos above it disappear.
+    const shift = more.getBoundingClientRect().top - previousTop;
+    if (shift) window.scrollBy({top:shift, behavior:'instant'});
+  } else if (event.detail === 0) {
+    // Keyboard users should continue from the first newly revealed photograph.
     matches[batch].focus({preventScroll:true});
-    matches[batch].scrollIntoView({block:'nearest'});
-  } else {
-    $('#gallery').scrollIntoView({block:'start'});
-    filters.find(btn => btn.getAttribute('aria-pressed') === 'true').focus({preventScroll:true});
+    matches[batch].scrollIntoView({block:'nearest', behavior:'instant'});
   }
 });
 displayPhotos(false);
 
-// Keep each photograph with its own entry on phones and beside the list on wider screens.
+// Keep every organisation choice above the content it changes. The photo frame
+// moves between columns only when the screen size changes, never on selection.
 const momentSets = new Map();
 all('[data-feature-slot]').forEach(slot => {
-  const rows = all('.milestones', slot.closest('.split'));
-  const entries = rows.map(row => ({row, photo:$('figure', row), summary:$('summary', row)}));
+  const section = slot.closest('section');
+  const historyList = $('.history', section);
+  const panels = all('.milestones', historyList);
+  const cover = $('figure', slot);
+  const desktopPosition = document.createComment('Photo position on larger screens');
+  slot.before(desktopPosition);
+
+  const picker = document.createElement('div');
+  picker.className = 'org-picker only-js';
+  picker.setAttribute('role','group');
+  picker.setAttribute('aria-labelledby', section.getAttribute('aria-labelledby'));
+  historyList.prepend(picker);
+  const entries = panels.map(panel => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-controls', panel.id);
+    const fullName = $('strong', panel).textContent;
+    button.setAttribute('aria-label', panel.dataset.label + ' · ' + fullName);
+    button.append($('.logo', panel), panel.dataset.label);
+    picker.append(button);
+
+    const photo = $('figure', panel);
+    slot.append(photo);
+    button.addEventListener('click', () => select(panel === current ? null : panel));
+    return {button, panel, photo};
+  });
   const links = entries.map(({photo}) => $('a', photo));
   links.forEach(link => momentSets.set(link, links));
-  const cover = $('figure', slot);
 
-  function syncPhotos() {
-    const active = entries.find(({row}) => row.open);
-    const beside = active && !compact.matches;
+  const initial = panels.find(panel => panel.hasAttribute('data-default')) || null;
+  let current;
+  function select(active) {
+    current = active;
+    // On closing a group restore the original forum or GPV photo.
     if (cover) cover.hidden = !!active;
-    slot.hidden = !beside && (!cover || !!active);
-    for (const entry of entries) {
-      const {row, photo, summary} = entry;
-      if (beside && entry === active) {
-        if (photo.parentElement !== slot) slot.append(photo);
-      } else if (photo.parentElement !== row) {
-        summary.after(photo);
-      }
+    for (const {button, panel, photo} of entries) {
+      button.setAttribute('aria-expanded', String(panel === active));
+      panel.hidden = panel !== active;
+      photo.hidden = panel !== (active || initial);
     }
     queueHighlight();
   }
-  // Only scroll on a visitor's selection, never on the initial open entry or a resize.
-  entries.forEach(({row,summary}) => summary.addEventListener('click', () => {
-    requestAnimationFrame(() => {
-      if (!row.open) return;
-      syncPhotos();
-      const top = summary.getBoundingClientRect().top;
-      if (compact.matches) {
-        if (top < mast.offsetHeight || top > innerHeight * .46) summary.scrollIntoView({block:'start'});
-        return;
-      }
-      // Collapsing a longer timeline can move the next photograph behind the header.
-      const photo = slot.getBoundingClientRect();
-      const above = Math.min(top, photo.top) - mast.offsetHeight - 14;
-      if (above < 0) {
-        window.scrollBy({top:above});
-      } else if (photo.top > innerHeight * .6 || top > innerHeight * .78) {
-        const below = Math.max(photo.bottom, top + 180) - innerHeight + 24;
-        if (below > 0) window.scrollBy({top:Math.min(above, below)});
-      }
-    });
-  }));
-  rows.forEach(row => row.addEventListener('toggle', () => {
-    if (!row.hasAttribute('name')) return; // Print view temporarily opens all entries.
-    if (row.open) rows.forEach(other => { if (other !== row) other.open = false; });
-    syncPhotos();
-  }));
-  compact.addEventListener('change', () => syncPhotos());
-  syncPhotos();
+  function placeFrame() {
+    if (compact.matches) picker.after(slot);
+    else desktopPosition.after(slot);
+  }
+  select(initial);
+  placeFrame();
+  slot.hidden = false;
+  compact.addEventListener('change', placeFrame);
 });
 
 const viewer = $('#viewer');
@@ -281,17 +281,13 @@ if (typeof viewer.showModal === 'function') {
   onSwipe(large, view);
 }
 
-const openForPrint = [];
+// Organisation panels are revealed by print CSS. Expand the work history too.
+let closedJobs = [];
 window.addEventListener('beforeprint', () => {
-  all('details').forEach(part => {
-    openForPrint.push([part, part.open, part.getAttribute('name')]);
-    part.removeAttribute('name');
-    part.open = true;
-  });
+  closedJobs = all('.job:not([open])');
+  closedJobs.forEach(job => { job.open = true; });
 });
 window.addEventListener('afterprint', () => {
-  openForPrint.splice(0).forEach(([part, opened, group]) => {
-    part.open = opened;
-    if (group) part.setAttribute('name', group);
-  });
+  closedJobs.forEach(job => { job.open = false; });
+  closedJobs = [];
 });
