@@ -13,7 +13,7 @@ for(let [w,h,s] of groups[q.get('size')]||groups.phone){
  frame.width=w
  frame.height=h
  frame.style.transform='scale('+s+')'
- frame.src='./index.html#'+target
+ frame.src='./index.html?v=2#'+target
  frame.onload=async()=>{
   const doc=frame.contentDocument
   await doc.fonts.ready
