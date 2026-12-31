@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Responsive layout check</title>
+<style>body {margin:0;background:#ddd;font:14px system-ui}iframe {border:none;display:block;transform-origin:top left}main {display:flex;align-items:flex-start;gap:12px}section{flex:none;overflow:hidden}small{display:block;padding:8px}</style><main></main>
+<script>
+const groups={phone:[[390,844,1],[320,700,1],[430,932,.9]],tablet:[[768,980,.79],[1024,920,.66]],desktop:[[1440,900,.88]],small:[[1280,720,.94]],large:[[1920,1080,.64]],narrow:[[641,850,.85],[920,980,.72]]}
+const q=new URLSearchParams(location.search)
+const target=['experience','projects','leadership','achievements','reports','gallery','education','skills','contact','overview'].includes(q.get('to'))?q.get('to'):'overview'
+for(let [w,h,s] of groups[q.get('size')]||groups.phone){
+ const slot=document.createElement('section')
+ const status=document.createElement('small')
+ const frame=document.createElement('iframe')
+ slot.style.width=w*s+'px'
+ slot.style.height=40+h*s+'px'
+ frame.width=w
+ frame.height=h
+ frame.style.transform='scale('+s+')'
+ frame.src='./index.html#'+target
+ frame.onload=async()=>{
+  const doc=frame.contentDocument
+  await doc.fonts.ready
+  const data=doc.documentElement
+  status.innerText=w+' × '+h+'    ·    '+(data.scrollWidth>w?'Overflow '+data.scrollWidth:'Fits')+'    ·    '+doc.fonts.status
+ }
+ slot.append(status,frame)
+ document.querySelector('main').append(slot)
+}
+</script></html>
