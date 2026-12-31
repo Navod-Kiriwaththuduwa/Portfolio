@@ -194,13 +194,16 @@ all('[data-feature-slot]').forEach(slot => {
     button.type = 'button';
     button.setAttribute('aria-controls', panel.id);
     const fullName = $('strong', panel).textContent;
-    button.setAttribute('aria-label', panel.dataset.label + ' · ' + fullName);
+    button.setAttribute('aria-label', fullName.startsWith(panel.dataset.label) ? fullName : panel.dataset.label + ' · ' + fullName);
     button.append($('.logo', panel), panel.dataset.label);
     picker.append(button);
 
     const photo = $('figure', panel);
     slot.append(photo);
-    button.addEventListener('click', () => select(panel === current ? null : panel));
+    button.addEventListener('click', () => {
+      if (current !== panel) select(panel);
+      else if (cover) select(null);
+    });
     return {button, panel, photo};
   });
   const links = entries.map(({photo}) => $('a', photo));
@@ -210,12 +213,13 @@ all('[data-feature-slot]').forEach(slot => {
   let current;
   function select(active) {
     current = active;
-    // On closing a group restore the original forum or GPV photo.
+    // Leadership has a cover photo. Awards always keeps a selection and its list.
     if (cover) cover.hidden = !!active;
     for (const {button, panel, photo} of entries) {
       button.setAttribute('aria-expanded', String(panel === active));
+      if (!cover) button.setAttribute('aria-disabled', String(panel === active));
       panel.hidden = panel !== active;
-      photo.hidden = panel !== (active || initial);
+      photo.hidden = panel !== active;
     }
     queueHighlight();
   }
@@ -223,7 +227,7 @@ all('[data-feature-slot]').forEach(slot => {
     if (compact.matches) picker.after(slot);
     else desktopPosition.after(slot);
   }
-  select(initial);
+  select(initial || (cover ? null : panels[0]));
   placeFrame();
   slot.hidden = false;
   compact.addEventListener('change', placeFrame);

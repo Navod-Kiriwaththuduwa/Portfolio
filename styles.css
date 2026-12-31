@@ -226,9 +226,6 @@ figcaption span {color:var(--accent)}
 .moment .circle .icon {margin:0;width:18px;height:18px}
 [data-feature-slot] figcaption,.moment figcaption {line-height:1.4;flex-wrap:wrap;gap:5px 14px}
 .moment figcaption b {font-weight:400}
-.moment [data-photo="trophy"] img {object-position:50% 48%}
-.moment [data-photo="leo-recognition"] img {object-position:57% 22%}
-.award-photo {margin-top:28px}
 .milestones>.moment {margin:12px 0 17px}
 @media (max-width:760px) {
   .org-picker button {font-size:13px;gap:7px;padding:15px 0 13px}
@@ -239,6 +236,47 @@ figcaption span {color:var(--accent)}
   [data-feature-slot] figcaption {margin-top:10px;font-size:12px}
   [data-feature-slot] .circle {width:33px;height:33px;bottom:14px;right:14px}
 }
+
+/* Align each photo with the award list below a shared heading and selector. */
+.awards-heading h2 {margin:0}
+.awards-heading .eyebrow {margin-bottom:14px}
+.awards-layout .history {border-top:0}
+.awards-layout .org-picker {border-top:1px solid var(--line)}
+.awards-layout .enlarge {aspect-ratio:2048 / 1365}
+.awards-layout [data-photo="jeewana-yathra"] img {object-fit:contain}
+.awards-layout [data-photo="trophy"] img {object-position:50% 22%}
+.awards-layout [data-photo="convocation"] img {object-position:50% 28%}
+.awards-layout .milestones {border-bottom:0}
+.awards-layout .milestones h3 {font-size:clamp(18px,1.42vw,22px);padding:0 0 16px}
+.awards-layout .award-note {margin:0 0 18px;font-size:16px;line-height:1.65}
+.awards-layout .milestones ul {padding:0;border-bottom:1px solid var(--line)}
+.awards-layout .milestones li {border-top:1px solid var(--line);align-items:baseline;padding:11px 0;grid-template-columns:50px 1fr}
+.awards-layout .milestones li>span {font-weight:700}
+.awards-layout .milestones .text-link {display:inline-flex;margin-top:17px;font-size:14px}
+@media screen and (min-width:761px) {
+  .js .awards-layout {
+    display:grid;
+    grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+    grid-template-areas:"heading choices" "photo awards";
+    gap:clamp(30px,3vw,48px) clamp(36px,5.2vw,86px);
+  }
+  .js .awards-layout .history {display:contents}
+  .awards-heading {grid-area:heading;align-self:center}
+  .awards-layout .org-picker {grid-area:choices;align-self:center}
+  .award-photo {grid-area:photo}
+  .js .awards-layout .milestones {grid-area:awards;display:flex;flex-direction:column;align-items:flex-start}
+  .js .awards-layout .milestones ul {display:grid;flex:auto;width:100%}
+  .js .awards-layout .milestones li {align-content:center}
+}
+@media screen and (max-width:1020px) {
+  .awards-layout .milestones li {grid-template-columns:40px 1fr;gap:10px;font-size:14px;line-height:1.5}
+  .awards-layout .award-note {font-size:15px}
+}
+@media screen and (max-width:760px) {
+  .awards-layout .history {margin-top:24px}
+  .awards-layout .milestones h3 {padding-top:22px}
+}
+html:not(.js) .awards-layout .milestones {margin-top:34px;max-width:700px}
 
 /* Work samples */
 .section-head {display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px}
