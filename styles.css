@@ -229,6 +229,27 @@ figcaption span {color:var(--accent)}
 .report .circle {color:var(--accent)}
 .report .circle:hover {color:var(--night)}
 
+/* Organisation-specific photos. The same figure travels with the active entry. */
+.moment {animation:appear .38s var(--ease)}
+.moment .enlarge {display:block;aspect-ratio:1 / 1.02}
+.moment .enlarge img,.moment .archive-detail {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.moment .circle .icon {margin:0;width:18px;height:18px}
+.moment figcaption {line-height:1.4;flex-wrap:wrap;gap:5px 14px}
+.moment figcaption b {font-weight:400}
+.moment [data-photo="trophy"] img {object-position:50% 48%}
+.moment [data-photo="leo-recognition"] img {object-position:57% 22%}
+.award-photo {margin-top:28px}
+.award-photo [data-photo="leo-recognition"] {aspect-ratio:1.5}
+.milestones[open]>summary {color:var(--accent)}
+.milestones>.moment {margin-bottom:17px}
+.milestones>.moment .enlarge {aspect-ratio:1.5}
+.milestones>.moment :is([data-photo="trophy"],[data-photo="banner1"]) {aspect-ratio:1.06}
+.milestones>.moment figcaption {margin-top:10px;font-size:12px}
+.milestones>.moment .circle {width:33px;height:33px;bottom:14px;right:14px}
+@media (min-width:761px) and (max-width:1020px) {
+  .service-photo .moment .enlarge {aspect-ratio:.77}
+}
+
 /* Work samples */
 .section-head {display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px}
 .section-head h2 {margin-bottom:0}
@@ -264,7 +285,9 @@ figcaption span {color:var(--accent)}
 #viewer {padding:0 4vw;border:0;max-height:none;max-width:none;width:100%;height:100dvh;color:white;background:#06111bf7}
 #viewer::backdrop {background:#04111a}
 #viewer[open] {animation:appear .25s var(--ease)}
-.viewer-body>img {min-height:0;flex:1;object-fit:contain;touch-action:pan-y pinch-zoom}
+.viewer-photo {min-height:0;flex:1;display:grid;grid-template:100% / 100%;place-items:center;container-type:size;touch-action:pan-y pinch-zoom}
+.viewer-photo img {width:100%;height:100%;min-height:0;object-fit:contain}
+.viewer-photo .archive-detail {width:min(100%,calc(100cqh * var(--ratio)));height:auto;max-height:100%;overflow:hidden}
 .viewer-head,.viewer-foot {display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0}
 .viewer-head>div {display:flex;gap:16px}
 #sequence {font-size:14px;letter-spacing:.15em;color:var(--gold)}
@@ -480,7 +503,7 @@ figcaption span {color:var(--accent)}
 }
 @media print {
   :root,:root[data-theme=dark],.dark {--ink:#111;--copy:#222;--muted:#333;--accent:#593f1c;--line:#ccc;--night:white;--paper:white;--wash:white;--wrap:100%}
-  .mast,.portraits,.hero-bottom,.intro-links,.only-js,.photos,.enlarge,.service-photo,.gallery-end,.toggle,.report .circle,.closing .brand,.back,#gallery,.hero:after {display:none!important}
+  .mast,.portraits,.hero-bottom,.intro-links,.only-js,.photos,.enlarge,.service-photo,.moment,.gallery-end,.toggle,.report .circle,.closing .brand,.back,#gallery,.hero:after {display:none!important}
   .hero,.hero-inner,.split,.contact-main {display:block;background:none;min-height:0;padding:0}
   .intro,.metrics ul,.block,.contact-main {padding:20px 0}
   .intro h1 {font-size:48px}

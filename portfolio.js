@@ -175,27 +175,79 @@ more.addEventListener('click', () => {
 });
 displayPhotos(false);
 
+// Keep each photograph with its own entry on phones and beside the list on wider screens.
+const momentSets = new Map();
+all('[data-feature-slot]').forEach(slot => {
+  const rows = all('.milestones', slot.closest('.split'));
+  const entries = rows.map(row => ({row, photo:$('figure', row), summary:$('summary', row)}));
+  const links = entries.map(({photo}) => $('a', photo));
+  links.forEach(link => momentSets.set(link, links));
+  const cover = $('figure', slot);
+
+  function syncPhotos() {
+    const active = entries.find(({row}) => row.open);
+    const beside = active && !compact.matches;
+    if (cover) cover.hidden = !!active;
+    slot.hidden = !beside && (!cover || !!active);
+    for (const entry of entries) {
+      const {row, photo, summary} = entry;
+      if (beside && entry === active) {
+        if (photo.parentElement !== slot) slot.append(photo);
+      } else if (photo.parentElement !== row) {
+        summary.after(photo);
+      }
+    }
+    queueHighlight();
+  }
+  // Only scroll on a visitor's selection, never on the initial open entry or a resize.
+  entries.forEach(({row,summary}) => summary.addEventListener('click', () => {
+    requestAnimationFrame(() => {
+      if (!row.open) return;
+      const top = summary.getBoundingClientRect().top;
+      if (top < mast.offsetHeight || (compact.matches && top > innerHeight * .46)) {
+        summary.scrollIntoView({block:'start'});
+      }
+    });
+  }));
+  rows.forEach(row => row.addEventListener('toggle', () => {
+    if (!row.name) return; // Print view temporarily opens all entries.
+    if (row.open) rows.forEach(other => { if (other !== row) other.open = false; });
+    syncPhotos();
+  }));
+  compact.addEventListener('change', () => syncPhotos());
+  syncPhotos();
+});
+
 const viewer = $('#viewer');
-const large = $('img', viewer);
+const large = $('.viewer-photo', viewer);
 let set = [];
 let current = 0;
 let opener;
 function view(step) {
   current = (current + step + set.length) % set.length;
   const item = set[current];
-  const original = $('a', viewer);
-  original.href = item.href;
-  large.alt = $('img', item).alt;
-  large.src = item.href;
+  $('a', viewer).href = item.href;
+  const crop = $('.archive-detail', item);
+  const media = crop ? crop.cloneNode(true) : new Image();
+  if (crop) {
+    const {width,height} = media.viewBox.baseVal;
+    media.style.setProperty('--ratio', width / height);
+    media.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  } else {
+    media.alt = $('img', item).alt;
+    media.src = item.href;
+  }
+  large.replaceChildren(media);
+  const title = $('.photo-title', item) || $('figcaption b', item.parentElement);
   $('#sequence').textContent = countText(current + 1) + ' / ' + countText(set.length);
-  $('#photo-label').textContent = $('.photo-title', item).textContent + ' — ' + large.alt;
+  $('#photo-label').textContent = title.textContent + ' — ' + (media.alt || media.getAttribute('aria-label'));
 }
 if (typeof viewer.showModal === 'function') {
   all('a[data-photo]').forEach(link => link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
     opener = link;
-    set = link.classList.contains('gallery-item') ? matches : photos;
+    set = momentSets.get(link) || (link.classList.contains('gallery-item') ? matches : photos);
     current = set.findIndex(item => item.dataset.photo === link.dataset.photo);
     view(0);
     viewer.showModal();

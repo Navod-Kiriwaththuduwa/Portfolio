@@ -20,8 +20,8 @@
     document.documentElement.classList.add("js");
     try { if (localStorage.getItem("portfolio-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="portfolio.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="portfolio.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -262,7 +262,7 @@
 
     <section id="leadership" class="dark block" aria-labelledby="service-title">
       <div class="wrap split service">
-        <div class="service-photo">
+        <div class="service-photo" data-feature-slot>
           <figure>
             <a class="enlarge" href="assets/photos/forum.webp" data-photo="forum">
               <img src="assets/photos/forum.webp" loading="lazy" width="2048" height="1366" alt="Navod and Lions International President Fabrício Oliveira exchanging a banner in Hyderabad">
@@ -279,6 +279,13 @@
           <div class="history">
             <details class="milestones" name="leadership-groups">
             <summary><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/Leo.png"></span><strong>Lions Clubs International · Leo Club Program</strong><span class="toggle"></span></summary>
+            <figure class="moment">
+              <a class="enlarge" href="assets/photos/district.webp" data-photo="district">
+                <img loading="lazy" src="assets/photos/district.webp" alt="Navod speaking at the Leo District 306 A2 Council lectern">
+                <span class="circle"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
+              </a>
+              <figcaption><b>Leo District 306 A2</b><span>Council address</span></figcaption>
+            </figure>
             <ul>
                 <li><span>2024–25</span><div><a href="https://www.leomd306.org/" target="_blank" rel="noopener">Multiple District President, Leo Multiple District 306 Sri Lanka &amp; Maldives <svg class="icon i-out" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a><p>Led strategy and district coordination, represented the movement internationally and oversaw large-scale service initiatives, awards programmes and youth leadership development.</p></div></li>
                 <li><span>2021–22</span><div><a href="https://www.leodistrict306d2.org/" target="_blank" rel="noopener">District President, Leo District 306 A2 (now 306 D2) <svg class="icon i-out" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a></div></li>
@@ -291,6 +298,13 @@
           </details>
           <details class="milestones" name="leadership-groups">
             <summary><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/SLTC.png"></span><strong>Sri Lanka Technological Campus</strong><span class="toggle"></span></summary>
+            <figure class="moment">
+              <a class="enlarge" href="assets/photos/convocation.webp" data-photo="convocation">
+                <img loading="lazy" src="assets/photos/convocation.webp" alt="Navod in academic dress speaking from the lectern at convocation">
+                <span class="circle"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
+              </a>
+              <figcaption><b>Convocation address</b><span>SLTC</span></figcaption>
+            </figure>
             <ul>
                 <li><span>2020</span><div>Class Representative for the Class of 2019 and Chapter Advisor, IEEE Computer Society</div></li>
                 <li><span>2019</span><div>Event Coordinator, IEEE Student Branch and Treasurer, Model United Nations</div></li>
@@ -301,6 +315,13 @@
           </details>
           <details class="milestones" name="leadership-groups">
             <summary><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/Kegalu-Vidyalaya.png"></span><strong>Kegalu Vidyalaya</strong><span class="toggle"></span></summary>
+            <figure class="moment">
+              <a class="enlarge" href="assets/photos/banner1.jpg" data-photo="banner1">
+                <svg class="archive-detail" role="img" aria-label="Navod speaking in his Kegalu Vidyalaya blazer" viewBox="333 24 650 728" preserveAspectRatio="xMidYMin slice"><image href="assets/photos/banner1.jpg" width="5872" height="786"></image></svg>
+                <span class="circle"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
+              </a>
+              <figcaption><b>School address</b><span>Kegalu Vidyalaya</span></figcaption>
+            </figure>
             <ul>
                 <li><span>2014</span><div>School Head Prefect, Chairman of Walk with Vidyalions (the school’s first parade and walk), Student Mentor for the Science Society and Committee Member of the Buddhist Association</div></li>
                 <li><span>2013</span><div><a href="https://thecommonwealth.org/chogm" target="_blank" rel="noopener">Volunteer, Commonwealth Heads of Government Meeting (CHOGM) <svg class="icon i-out" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a> and President of the Drama &amp; Theatre Society</div></li>
@@ -309,6 +330,13 @@
           </details>
           <details class="milestones" name="leadership-groups">
             <summary><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/IEEE.png"></span><strong>IEEE &amp; other memberships</strong><span class="toggle"></span></summary>
+            <figure class="moment">
+              <a class="enlarge" href="assets/photos/banner2.jpg" data-photo="banner2">
+                <svg class="archive-detail" role="img" aria-label="A close-up of a circuit board from the engineering photo archive" viewBox="2200 26 1480 734" preserveAspectRatio="xMidYMin slice"><image href="assets/photos/banner2.jpg" width="5872" height="786"></image></svg>
+                <span class="circle"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
+              </a>
+              <figcaption><b>Electronics</b><span>Engineering archive</span></figcaption>
+            </figure>
             <ul>
                 <li><span>2020</span><div>Logistics Lead, <a href="https://www.ieee.org/" target="_blank" rel="noopener">IEEE Young Professionals <svg class="icon i-out" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a>. Member of the IEEE Computer Society and IEEE Power and Energy Society.</div></li>
                 <li><span>2019</span><div>Treasurer, IEEE Student, Young Professionals &amp; Women in Engineering Conference</div></li>
@@ -368,9 +396,17 @@
           <h2 id="awards-title">Awards <i>&amp; honours</i></h2>
           <p class="lead">In 2023, our GPV team won gold for reducing transformer scrap. In 2026, I guided two more teams to gold at the same national convention.</p>
           <a class="text-link" href="documents/leo-of-the-year.pdf" target="_blank" rel="noopener">Leo of the Year report <svg class="icon i-out" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a>
+          <div class="award-photo" data-feature-slot hidden></div>
         </div>
         <div class="history"><details class="milestones" name="award-groups" open>
             <summary><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/GPV.png"></span><strong>GPV Lanka (Private) Ltd</strong><span class="toggle"></span></summary>
+            <figure class="moment">
+              <a class="enlarge" href="assets/photos/trophy.webp" data-photo="trophy">
+                <img loading="lazy" src="assets/photos/trophy.webp" alt="Navod holding the National Convention on Quality and Productivity trophy beside a row of flags">
+                <span class="circle"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
+              </a>
+              <figcaption><b>National quality convention</b><span>GPV Lanka</span></figcaption>
+            </figure>
             <ul>
                 <li><span>2026</span><div>Two Gold Awards for teams I guided at the National Convention on Quality and Productivity</div></li>
                 <li><span>2023</span><div>Gold Award, National Convention on Quality and Productivity, for reducing transformer scrap at visual inspection</div></li>
@@ -378,6 +414,13 @@
           </details>
           <details class="milestones" name="award-groups">
             <summary><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/Leo.png"></span><strong>Lions Clubs International · Leo Club Program</strong><span class="toggle"></span></summary>
+            <figure class="moment">
+              <a class="enlarge" href="assets/photos/leo-recognition.jpg" data-photo="leo-recognition">
+                <img loading="lazy" src="assets/photos/leo-recognition.jpg" alt="Navod receiving recognition on stage beside the Leo District Council banner">
+                <span class="circle"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
+              </a>
+              <figcaption><b>Leo District 306 A2</b><span>Award presentation</span></figcaption>
+            </figure>
             <ul>
                 <li><span>2020</span><div>Leo of the Year, Leo District 306 A2 Conference</div></li>
                 <li><span>2019</span><div>Most Outstanding Service Project for Jeewana Yathra, Leo Multiple Awards</div></li>
@@ -388,6 +431,13 @@
           </details>
           <details class="milestones" name="award-groups">
             <summary><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/SLTC.png"></span><strong>Sri Lanka Technological Campus</strong><span class="toggle"></span></summary>
+            <figure class="moment">
+              <a class="enlarge" href="assets/photos/convocation.webp" data-photo="convocation">
+                <img loading="lazy" src="assets/photos/convocation.webp" alt="Navod in academic dress speaking from the lectern at convocation">
+                <span class="circle"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
+              </a>
+              <figcaption><b>Convocation address</b><span>SLTC</span></figcaption>
+            </figure>
             <ul>
                 <li><span>2020</span><div>Eng. Ranjith Rubasinghe University Award for Overall Excellence</div></li>
                 <li><span>2020</span><div>Gold Medal for outstanding contribution to university life</div></li>
@@ -398,6 +448,13 @@
           </details>
           <details class="milestones" name="award-groups">
             <summary><span class="logo"><img loading="lazy" width="46" height="46" alt="" src="assets/logos/Kegalu-Vidyalaya.png"></span><strong>Kegalu Vidyalaya</strong><span class="toggle"></span></summary>
+            <figure class="moment">
+              <a class="enlarge" href="assets/photos/banner1.jpg" data-photo="banner1">
+                <svg class="archive-detail" role="img" aria-label="Navod speaking in his Kegalu Vidyalaya blazer" viewBox="333 24 650 728" preserveAspectRatio="xMidYMin slice"><image href="assets/photos/banner1.jpg" width="5872" height="786"></image></svg>
+                <span class="circle"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
+              </a>
+              <figcaption><b>School address</b><span>Kegalu Vidyalaya</span></figcaption>
+            </figure>
             <ul>
                 <li><span>2013</span><div>Golden Award for Head Prefect and Best Actor at Ranga Bihi Dora</div></li>
                 <li><span>2012</span><div>Winner, National Science Foundation Drama Competition</div></li>
@@ -579,7 +636,7 @@
         <div><a class="icon-btn" target="_blank" rel="noopener" aria-label="Open original photo in a new tab"><svg class="icon i-out" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a>
         <button class="circle close" aria-label="Close viewer" autofocus><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"></use></svg></button></div>
       </div>
-      <img alt="">
+      <div class="viewer-photo"></div>
       <div class="viewer-foot">
         <button type="button" class="circle prev" aria-label="Previous photo"><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></button>
         <p id="photo-label" aria-live="polite"></p>
